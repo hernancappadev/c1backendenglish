@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C1 English for Senior Backend Engineers — Executive Manual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        },
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                        },
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Glassmorphism elements */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .light .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        /* Print Styles for PDF Export */
+        @media print {
+            @page {
+                size: letter;
+                margin: 2cm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .chapter-page {
+                page-break-before: always;
+                padding-top: 1cm;
+            }
+            .chapter-page:first-of-type {
+                page-break-before: avoid;
+            }
+            blockquote, .glass-card, table, tr {
+                page-break-inside: avoid;
+                border: 1px solid #cbd5e1 !important;
+                background: #f8fafc !important;
+                color: #0f172a !important;
+                box-shadow: none !important;
+            }
+            h1, h2, h3, h4 {
+                page-break-after: avoid;
+                color: #0284c7 !important;
+            }
+            a {
+                text-decoration: none !important;
+                color: #000 !important;
+            }
+            .sidebar-nav, header, footer, #searchContainer {
+                display: none !important;
+            }
+            main {
+                margin-left: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen">
+
+    <header class="no-print fixed top-0 left-0 right-0 z-50 glass-card border-b border-slate-800/80 px-4 lg:px-8 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <button id="mobileMenuBtn" class="lg:hidden text-slate-400 hover:text-white p-2 rounded-lg bg-slate-800/50">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+            <div class="flex items-center gap-2.5">
+                <span class="p-2 bg-gradient-to-tr from-brand-600 to-indigo-600 rounded-xl text-white shadow-lg shadow-brand-500/20">
+                    <i class="fa-solid fa-terminal text-lg"></i>
+                </span>
+                <div>
+                    <h1 class="font-bold text-sm md:text-base tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+                        C1 BACKEND ENGLISH
+                    </h1>
+                    <p class="text-[10px] text-brand-400 font-mono tracking-wider uppercase font-semibold">Senior Engineer Edition</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-2.5">
+            <!-- Search Bar -->
+            <div class="relative hidden sm:block w-48 md:w-64">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input type="text" id="searchInput" placeholder="Search phrases, grammar..." 
+                       class="w-full bg-slate-900/90 border border-slate-700/60 rounded-full pl-8 pr-4 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-brand-500 transition-colors">
+            </div>
+
+            <!-- Pitch Workshop Quick Access -->
+            <a href="#pitch-lab" class="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-full bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 border border-indigo-500/30 transition-all">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span class="hidden lg:inline">Pitch Lab & AI</span>
+            </a>
+
+            <!-- Print PDF Button -->
+            <button onclick="window.print()" class="flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold rounded-full bg-brand-500/10 text-brand-400 hover:bg-brand-500/20 border border-brand-500/30 transition-all">
+                <i class="fa-solid fa-file-pdf"></i>
+                <span class="hidden md:inline">Export PDF</span>
+            </button>
+
+            <!-- Theme Toggle -->
+            <button id="themeToggle" class="p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800/60 transition-colors">
+                <i class="fa-solid fa-moon text-sm"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="pt-20 flex min-h-screen">
+        
+        <aside id="sidebar" class="no-print fixed lg:sticky top-20 left-0 h-[calc(100vh-5rem)] w-72 bg-slate-900/95 border-r border-slate-800/80 p-4 overflow-y-auto z-40 transition-transform duration-300 -translate-x-full lg:translate-x-0">
+            <div class="mb-6 px-2">
+                <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider font-semibold">Table of Contents</span>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+                    <div id="readingProgress" class="bg-gradient-to-r from-brand-500 to-indigo-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+            </div>
+
+            <nav class="space-y-1.5 text-xs">
+                <a href="#pitch-lab" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500/10 to-brand-500/10 border border-indigo-500/30 text-indigo-300 font-semibold hover:border-indigo-400 transition-all group">
+                    <span class="w-6 h-6 rounded-lg bg-indigo-500 text-white flex items-center justify-center font-mono font-bold text-[10px]"><i class="fa-solid fa-microchip"></i></span>
+                    <span class="truncate">Elevator Pitch Lab & AI</span>
+                </a>
+
+                <div class="my-2 border-t border-slate-800/80"></div>
+
+                <a href="#ch1" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-white transition-all group">
+                    <span class="w-6 h-6 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center font-mono font-bold text-[10px] group-hover:bg-blue-500 group-hover:text-white transition-colors">01</span>
+                    <span class="font-medium truncate">1. Gramática para Seniors</span>
+                </a>
+                <a href="#ch2" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-white transition-all group">
+                    <span class="w-6 h-6 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-mono font-bold text-[10px] group-hover:bg-indigo-500 group-hover:text-white transition-colors">02</span>
+                    <span class="font-medium truncate">2. Entrevistas C1 & Design</span>
+                </a>
+                <a href="#ch3" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-white transition-all group">
+                    <span class="w-6 h-6 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-mono font-bold text-[10px] group-hover:bg-cyan-500 group-hover:text-white transition-colors">03</span>
+                    <span class="font-medium truncate">3. Comunicación Síncrona</span>
+                </a>
+                <a href="#ch4" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-white transition-all group">
+                    <span class="w-6 h-6 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-mono font-bold text-[10px] group-hover:bg-emerald-500 group-hover:text-white transition-colors">04</span>
+                    <span class="font-medium truncate">4. Comunicación Asíncrona</span>
+                </a>
+                <a href="#ch5" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-white transition-all group">
+                    <span class="w-6 h-6 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center font-mono font-bold text-[10px] group-hover:bg-purple-500 group-hover:text-white transition-colors">05</span>
+                    <span class="font-medium truncate">5. Code Reviews & Feedback</span>
+                </a>
+                <a href="#ch6" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-white transition-all group">
+                    <span class="w-6 h-6 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center font-mono font-bold text-[10px] group-hover:bg-amber-500 group-hover:text-white transition-colors">06</span>
+                    <span class="font-medium truncate">6. Core Vocab & Phrasal Verbs</span>
+                </a>
+                <a href="#ch7" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-white transition-all group">
+                    <span class="w-6 h-6 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center font-mono font-bold text-[10px] group-hover:bg-rose-500 group-hover:text-white transition-colors">07</span>
+                    <span class="font-medium truncate">7. Writing ADRs & RFCs</span>
+                </a>
+                <a href="#ch8" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 hover:text-white transition-all group">
+                    <span class="w-6 h-6 rounded-lg bg-teal-500/10 text-teal-400 flex items-center justify-center font-mono font-bold text-[10px] group-hover:bg-teal-500 group-hover:text-white transition-colors">08</span>
+                    <span class="font-medium truncate">8. Live Incident Debugging</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-16">
+
+            <!-- Executive Cover / Title Banner -->
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900/90 to-brand-900/30 border border-slate-800 p-8 sm:p-12 shadow-2xl">
+                <div class="absolute -right-20 -top-20 w-80 h-80 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-mono font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+                        C1 EXECUTIVE TECH SPECS & WORKSHOP
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                        English for Senior <br class="hidden sm:inline"/>
+                        <span class="bg-gradient-to-r from-brand-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">Backend Engineers</span>
+                    </h1>
+                    
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        Manual técnico e interactivo de alta sofisticación idiomática. Incluye simulador de Elevator Pitch con inteligencia artificial, guías para ADRs, incident response y system design.
+                    </p>
+
+                    <div class="pt-4 flex flex-wrap gap-4 text-xs font-mono text-slate-400 border-t border-slate-800/80">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-brand-400"></i>
+                            <span>Level: Advanced (C1)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-server text-emerald-400"></i>
+                            <span>Domain: Cloud & Distributed Systems</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-brain text-purple-400"></i>
+                            <span>AI Feedback Integrated</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pitch-lab" class="no-print space-y-6 pt-4">
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border-2 border-indigo-500/30 relative overflow-hidden bg-gradient-to-b from-indigo-950/30 to-slate-900/90 shadow-2xl">
+                    
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2 text-indigo-400 font-mono text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>Interactive C1 Workshop</span>
+                            </div>
+                            <h2 class="text-2xl font-bold text-white tracking-tight">
+                                Dynamic Elevator Pitch Creator & AI Tester
+                            </h2>
+                            <p class="text-xs text-slate-400">
+                                Diseña tu presentación profesional, personaliza los bloques, practica el tiempo de entrega y audítalo instantáneamente con IA (Gemini API).
+                            </p>
+                        </div>
+                        
+                        <!-- Preset Templates Dropdown -->
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-mono text-slate-400 whitespace-nowrap">Template:</label>
+                            <select id="pitchTemplateSelect" class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-indigo-500">
+                                <option value="standard">Standard Backend Senior (Present - Past - Future)</option>
+                                <option value="architect">Principal Cloud Architect (Leadership & Systems)</option>
+                                <option value="sre">SRE / Performance Specialist (Reliability & Scale)</option>
+                                <option value="custom">Custom Dynamic Layout</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Builder Form & Interactive Preview Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-6">
+                        
+                        <!-- Inputs Column -->
+                        <div class="space-y-4 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono font-bold text-slate-300 uppercase tracking-wider text-[11px]">1. Build Pitch Components</span>
+                                <button id="addCustomBlockBtn" class="text-[11px] font-mono text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
+                                    <i class="fa-solid fa-plus-circle"></i> Add Custom Block
+                                </button>
+                            </div>
+
+                            <div id="pitchFieldsContainer" class="space-y-3">
+                                <!-- Field 1: Present -->
+                                <div class="space-y-1">
+                                    <label class="font-mono text-slate-400 flex items-center justify-between">
+                                        <span>Present (Current Role & Specialization)</span>
+                                        <span class="text-[10px] text-indigo-400">Section 01</span>
+                                    </label>
+                                    <textarea id="fieldPresent" rows="2" class="w-full bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-slate-200 focus:outline-none focus:border-indigo-500 font-mono transition-colors" placeholder="I'm a Senior Backend Engineer specializing in cloud-native microservices using Go and AWS..."></textarea>
+                                </div>
+
+                                <!-- Field 2: Past Impact -->
+                                <div class="space-y-1">
+                                    <label class="font-mono text-slate-400 flex items-center justify-between">
+                                        <span>Past (Key Achievements & Metrics)</span>
+                                        <span class="text-[10px] text-indigo-400">Section 02</span>
+                                    </label>
+                                    <textarea id="fieldPast" rows="2" class="w-full bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-slate-200 focus:outline-none focus:border-indigo-500 font-mono transition-colors" placeholder="Before this, I spearheaded the migration to microservices, reducing query latency by 40% and saving $2,000/mo..."></textarea>
+                                </div>
+
+                                <!-- Field 3: Future Focus -->
+                                <div class="space-y-1">
+                                    <label class="font-mono text-slate-400 flex items-center justify-between">
+                                        <span>Future (Target Value & Ambition)</span>
+                                        <span class="text-[10px] text-indigo-400">Section 03</span>
+                                    </label>
+                                    <textarea id="fieldFuture" rows="2" class="w-full bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-slate-200 focus:outline-none focus:border-indigo-500 font-mono transition-colors" placeholder="I'm now looking to leverage my distributed systems experience to architect high-throughput resilience at scale..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 flex items-center gap-2">
+                                <button id="resetPitchBtn" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-mono text-[11px] transition-colors">
+                                    Reset Default
+                                </button>
+                                <button id="copyPitchBtn" class="px-4 py-2 rounded-xl bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 hover:bg-indigo-600/50 font-mono text-[11px] flex items-center gap-2 transition-colors">
+                                    <i class="fa-regular fa-copy"></i> Copy Full Text
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Output & AI Evaluation Column -->
+                        <div class="space-y-4 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between font-mono text-xs">
+                                    <span class="font-bold text-slate-300 uppercase tracking-wider text-[11px]">2. Live Pitch Output & Practice</span>
+                                    <div class="flex items-center gap-2">
+                                        <span id="pitchWordCount" class="text-[10px] text-slate-400">0 words</span>
+                                        <span id="pitchDuration" class="px-2 py-0.5 rounded bg-slate-800 text-brand-400 text-[10px]">~0s read</span>
+                                    </div>
+                                </div>
+
+                                <!-- Pitch Display Box -->
+                                <div id="pitchOutputBox" class="bg-slate-950 rounded-2xl p-4 border border-slate-800 text-slate-200 font-mono text-xs leading-relaxed min-h-[160px] relative space-y-2 shadow-inner">
+                                    <p id="generatedPitchOutput" class="text-slate-300 italic">Select a template or start typing your profile above...</p>
+                                </div>
+
+                                <!-- Test Tools (Audio Player & Timer) -->
+                                <div class="flex items-center justify-between gap-2 pt-1">
+                                    <button id="speakPitchBtn" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs flex items-center justify-center gap-2 transition-colors">
+                                        <i class="fa-solid fa-volume-high text-indigo-400"></i> Listen Audio
+                                    </button>
+                                    
+                                    <button id="toggleTimerBtn" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs flex items-center justify-center gap-2 transition-colors">
+                                        <i class="fa-solid fa-stopwatch text-amber-400"></i> Practice (<span id="timerDisplay">60s</span>)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- AI Evaluator Trigger -->
+                            <div class="pt-4 border-t border-slate-800/80 space-y-3">
+                                <button id="aiEvaluateBtn" onclick="evaluatePitchWithAI()" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-brand-500 via-indigo-600 to-purple-600 hover:from-brand-600 hover:to-purple-700 text-white font-bold text-xs flex items-center justify-center gap-2.5 shadow-lg shadow-indigo-500/20 transition-all transform active:scale-95">
+                                    <i class="fa-solid fa-brain"></i>
+                                    <span>Evaluate Pitch with Gemini C1 AI</span>
+                                </button>
+
+                                <!-- AI Loading Indicator -->
+                                <div id="aiLoadingState" class="hidden p-4 rounded-xl bg-slate-950/80 border border-indigo-500/30 text-center space-y-2">
+                                    <i class="fa-solid fa-circle-notch animate-spin text-indigo-400 text-xl"></i>
+                                    <p class="text-xs font-mono text-slate-300">Evaluating C1 vocabulary, STAR structure & power verbs...</p>
+                                </div>
+
+                                <!-- AI Results Container -->
+                                <div id="aiFeedbackResults" class="hidden glass-card p-4 rounded-2xl border border-indigo-500/40 space-y-3 text-xs">
+                                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xs font-bold text-indigo-400 font-mono uppercase">AI Evaluation Score</span>
+                                            <span id="aiScoreBadge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">92/100</span>
+                                        </div>
+                                        <span id="aiLevelBadge" class="text-[10px] font-mono px-2 py-0.5 bg-brand-500/20 text-brand-300 rounded">C1 Senior</span>
+                                    </div>
+
+                                    <div class="space-y-2">
+                                        <span class="font-mono text-[11px] text-slate-400 font-bold uppercase">Strong Power Verbs Detected</span>
+                                        <div id="aiPowerVerbsList" class="flex flex-wrap gap-1.5"></div>
+                                    </div>
+
+                                    <div class="space-y-1">
+                                        <span class="font-mono text-[11px] text-indigo-300 font-bold uppercase">C1 Recommendations</span>
+                                        <p id="aiRecommendationsText" class="text-slate-300 leading-relaxed font-mono text-[11px]"></p>
+                                    </div>
+
+                                    <div class="pt-2 space-y-1 border-t border-slate-800">
+                                        <span class="font-mono text-[11px] text-emerald-400 font-bold uppercase">Polished C1 Version</span>
+                                        <p id="aiPolishedVersion" class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-slate-200 font-mono text-[11px] leading-relaxed select-all"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- CHAPTER 1 -->
+            <section id="ch1" class="chapter-page space-y-8">
+                <!-- Chapter Header -->
+                <div class="border-b border-slate-800 pb-5">
+                    <div class="flex items-center gap-3 text-blue-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
+                        <span class="px-2.5 py-1 rounded-md bg-blue-500/10 border border-blue-500/20">Chapter 01</span>
+                        <span>Grammar Foundations</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        Fundamentos de Gramática para Seniors (Backend Edition)
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2">
+                        Sienta las bases para comunicarte con la autoridad y precisión de un perfil Senior. En Backend, un error de tiempo verbal cambia "ya lo arreglé" por "lo estoy arreglando".
+                    </p>
+                </div>
+
+                <!-- C1 Key Insight Callout -->
+                <div class="glass-card rounded-2xl p-6 border-l-4 border-l-brand-500 relative overflow-hidden">
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-brand-500/10 rounded-xl text-brand-400 text-lg">
+                            <i class="fa-solid fa-key"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="text-sm font-bold text-white uppercase tracking-wider">IMPORTANT: El Secreto del Nivel C1</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                La diferencia entre un B2 y un C1 no es saber palabras raras, sino controlar los matices del tiempo y la responsabilidad. El C1 usa la <strong>voz pasiva</strong> para ser diplomático, los <strong>condicionales</strong> para evaluar riesgos y los <strong>tiempos perfectos</strong> para conectar el pasado con el impacto actual.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 1.1 -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="text-brand-400 font-mono">1.1</span> Tiempos Verbales Complejos: El "Present Perfect"
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        El Present Perfect (<code>have/has + participle</code>) es el tiempo verbal más crítico. Conecta una acción del pasado con su resultado en el estado presente del sistema.
+                    </p>
+
+                    <!-- Use Cases Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="glass-card p-4 rounded-xl space-y-1 border border-slate-800">
+                            <span class="text-[10px] font-mono text-brand-400 uppercase font-bold">Dailies & Updates</span>
+                            <p class="text-xs text-slate-300">Para comunicar lo que has logrado e impactado hasta este momento.</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl space-y-1 border border-slate-800">
+                            <span class="text-[10px] font-mono text-emerald-400 uppercase font-bold">Troubleshooting</span>
+                            <p class="text-xs text-slate-300">Para listar qué hipótesis ya probaste al investigar una falla.</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl space-y-1 border border-slate-800">
+                            <span class="text-[10px] font-mono text-purple-400 uppercase font-bold">Métricas y Logros</span>
+                            <p class="text-xs text-slate-300">Para hablar del impacto continuado de una feature desde su despliegue.</p>
+                        </div>
+                    </div>
+
+                    <!-- Grammatical Focus Box -->
+                    <blockquote class="glass-card p-4 rounded-xl border-l-4 border-l-blue-400 font-mono text-xs space-y-1">
+                        <span class="text-blue-400 font-bold uppercase text-[10px]">NOTE // Estructura Gramatical</span>
+                        <p class="text-slate-200">Sujeto + have / has + Verbo en Participio Pasado (ed / irregular) + Complemento</p>
+                    </blockquote>
+
+                    <!-- B2 vs C1 Comparison Component -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="glass-card p-4 rounded-xl border-l-4 border-l-amber-500/80 bg-amber-500/5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[10px] font-mono font-bold text-amber-400 uppercase">Evita (Simple Past)</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">B2 Level</span>
+                            </div>
+                            <p class="text-xs font-mono text-slate-200">"I ran the migrations."</p>
+                            <p class="text-[11px] text-slate-400 mt-2">Suena a que lo hiciste en algún punto del pasado, pero no aclara si el entorno ya está listo hoy.</p>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-xl border-l-4 border-l-emerald-500 bg-emerald-500/5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-[10px] font-mono font-bold text-emerald-400 uppercase">Usa (Present Perfect)</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">C1 Senior</span>
+                            </div>
+                            <p class="text-xs font-mono text-slate-200">"I <strong class="text-emerald-400">have run</strong> the migrations."</p>
+                            <p class="text-[11px] text-slate-400 mt-2">Las ejecuté y, por ende, la base de datos se encuentra actualizada ahora mismo.</p>
+                        </div>
+                    </div>
+
+                    <!-- Real World Examples Toolkit Table -->
+                    <div class="overflow-x-auto pt-2">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-800 bg-slate-900/80 text-slate-400 font-mono">
+                                    <th class="p-3">Contexto Backend</th>
+                                    <th class="p-3">Expresión C1</th>
+                                    <th class="p-3 text-right">Escuchar</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800/60">
+                                <tr>
+                                    <td class="p-3 font-semibold text-slate-300">Investigación activa</td>
+                                    <td class="p-3 font-mono text-slate-200">"I <strong>have checked</strong> the Datadog logs, but I <strong>haven't found</strong> the root cause yet."</td>
+                                    <td class="p-3 text-right">
+                                        <button onclick="speakText(this)" data-phrase="I have checked the Datadog logs, but I haven't found the root cause yet." class="text-slate-400 hover:text-brand-400 p-1.5"><i class="fa-solid fa-volume-high"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-slate-300">Optimización de Performance</td>
+                                    <td class="p-3 font-mono text-slate-200">"We <strong>have reduced</strong> the API latency by 200ms since we implemented Redis."</td>
+                                    <td class="p-3 text-right">
+                                        <button onclick="speakText(this)" data-phrase="We have reduced the API latency by 200ms since we implemented Redis." class="text-slate-400 hover:text-brand-400 p-1.5"><i class="fa-solid fa-volume-high"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section 1.2 -->
+                <div class="space-y-4 pt-4 border-t border-slate-800/60">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="text-brand-400 font-mono">1.2</span> Present Perfect Continuous: El Trabajo en Progreso
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        Cuando llevas un período de tiempo continuo trabajando en una tarea técnica y aún continúas ejecutándola, el nivel C1 exige el continuo.
+                    </p>
+
+                    <blockquote class="glass-card p-4 rounded-xl border-l-4 border-l-purple-400 font-mono text-xs space-y-1">
+                        <span class="text-purple-400 font-bold uppercase text-[10px]">NOTE // Estructura</span>
+                        <p class="text-slate-200">Sujeto + have / has + been + Verbo (-ing)</p>
+                    </blockquote>
+
+                    <div class="space-y-2">
+                        <div class="glass-card p-3 rounded-lg border border-slate-800 flex items-center justify-between">
+                            <p class="text-xs font-mono text-slate-200">"I <strong>have been refactoring</strong> the legacy payment module all morning."</p>
+                            <span class="text-[10px] text-slate-400 italic">Llevo refactorizando toda la mañana y sigo en ello</span>
+                        </div>
+                        <div class="glass-card p-3 rounded-lg border border-slate-800 flex items-center justify-between">
+                            <p class="text-xs font-mono text-slate-200">"The worker nodes <strong>have been crashing</strong> intermittently since the last deployment."</p>
+                            <span class="text-[10px] text-slate-400 italic">Los nodos fallan intermitentemente y el problema sigue</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 1.3 -->
+                <div class="space-y-4 pt-4 border-t border-slate-800/60">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="text-brand-400 font-mono">1.3</span> Condicionales para Arquitectura y Riesgos
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        Como Senior, tu función principal es ponderar <em>trade-offs</em>. Los condicionales permiten proyectar escenarios hipotéticos de riesgo y lecciones aprendidas.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Second Conditional -->
+                        <div class="glass-card p-5 rounded-xl space-y-3 border border-slate-800">
+                            <div class="flex items-center gap-2 text-brand-400 font-bold text-xs font-mono uppercase">
+                                <i class="fa-solid fa-code-branch"></i>
+                                <span>Second Conditional (Casos Hipotéticos)</span>
+                            </div>
+                            <p class="text-xs text-slate-300">Escenarios teóricos o de baja probabilidad en el presente o futuro.</p>
+                            <p class="text-[11px] font-mono bg-slate-900 p-2 rounded text-brand-300">If + Simple Past, ... would + infinitivo</p>
+                            <p class="text-xs font-mono text-slate-200">"If we <strong>migrated</strong> to Kubernetes now, it <strong>would take</strong> three sprints."</p>
+                        </div>
+
+                        <!-- Third Conditional -->
+                        <div class="glass-card p-5 rounded-xl space-y-3 border border-slate-800">
+                            <div class="flex items-center gap-2 text-indigo-400 font-bold text-xs font-mono uppercase">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>Third Conditional (Post-mortems)</span>
+                            </div>
+                            <p class="text-xs text-slate-300">Análisis del pasado inalterable. Imprescindible para retrospectivas.</p>
+                            <p class="text-[11px] font-mono bg-slate-900 p-2 rounded text-indigo-300">If + Past Perfect (had + part), ... would have + part</p>
+                            <p class="text-xs font-mono text-slate-200">"If we <strong>had set up</strong> alerts for CPU usage, we <strong>would have noticed</strong> the bottleneck earlier."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 1.4 -->
+                <div class="space-y-4 pt-4 border-t border-slate-800/60">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="text-brand-400 font-mono">1.4</span> La Voz Pasiva: Diplomacia Técnica (Blameless Culture)
+                    </h3>
+                    
+                    <div class="glass-card p-5 rounded-xl border-l-4 border-l-amber-500 bg-amber-500/5 space-y-2">
+                        <div class="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase font-mono">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>WARNING // Regla de Oro en Code Reviews y Post-mortems</span>
+                        </div>
+                        <p class="text-xs text-slate-300">
+                            Ataca al problema, jamás al desarrollador. Usa la voz pasiva para dirigir la atención al objeto o la acción sin asignar culpa personal.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass-card p-4 rounded-xl border border-red-500/30 bg-red-500/5">
+                            <span class="text-[10px] font-mono font-bold text-red-400 uppercase">Agresivo / Directo (Voz Activa)</span>
+                            <p class="text-xs font-mono text-slate-200 mt-2">"You configured the rate limiter incorrectly."</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5">
+                            <span class="text-[10px] font-mono font-bold text-emerald-400 uppercase">Profesional C1 (Voz Pasiva)</span>
+                            <p class="text-xs font-mono text-slate-200 mt-2">"The rate limiter <strong>was configured</strong> incorrectly."</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAPTER 2 -->
+            <section id="ch2" class="chapter-page space-y-8 pt-8">
+                <div class="border-b border-slate-800 pb-5">
+                    <div class="flex items-center gap-3 text-indigo-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
+                        <span class="px-2.5 py-1 rounded-md bg-indigo-500/10 border border-indigo-500/20">Chapter 02</span>
+                        <span>Interview Mastery</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        Entrevistas Nivel C1 (Backend & System Design)
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2">
+                        Las entrevistas Senior evalúan liderazgo, resolución bajo presión y claridad estratégica.
+                    </p>
+                </div>
+
+                <!-- Section 2.1 Elevator Pitch -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="text-indigo-400 font-mono">2.1</span> El "Elevator Pitch" Estructurado
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="glass-card p-4 rounded-xl border-t-2 border-t-blue-500 space-y-2">
+                            <span class="text-[10px] font-mono text-blue-400 font-bold uppercase">1. Presente (Rol Actual)</span>
+                            <p class="text-xs text-slate-300">"I’m a Senior Backend Engineer with a strong background in distributed systems. For the past 5 years, I have been specializing in..."</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl border-t-2 border-t-indigo-500 space-y-2">
+                            <span class="text-[10px] font-mono text-indigo-400 font-bold uppercase">2. Pasado (Hitos & Impacto)</span>
+                            <p class="text-xs text-slate-300">"Before this, I spearheaded the migration to microservices, achieving a 40% reduction in database latency..."</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl border-t-2 border-t-purple-500 space-y-2">
+                            <span class="text-[10px] font-mono text-purple-400 font-bold uppercase">3. Futuro (Proyección)</span>
+                            <p class="text-xs text-slate-300">"I am currently looking to leverage my cloud experience to build resilient high-throughput infrastructure..."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2.2 STAR Method & Power Verbs -->
+                <div class="space-y-4 pt-4 border-t border-slate-800/60">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="text-indigo-400 font-mono">2.2</span> Método STAR Avanzado & Power Verbs
+                    </h3>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+                        <div class="glass-card p-3 rounded-lg border border-slate-800"><span class="font-bold text-blue-400">S</span>ituation (10%)</div>
+                        <div class="glass-card p-3 rounded-lg border border-slate-800"><span class="font-bold text-indigo-400">T</span>ask (10%)</div>
+                        <div class="glass-card p-3 rounded-lg border border-slate-800"><span class="font-bold text-emerald-400">A</span>ction (60%)</div>
+                        <div class="glass-card p-3 rounded-lg border border-slate-800"><span class="font-bold text-amber-400">R</span>esult (20%)</div>
+                    </div>
+
+                    <!-- Power Verbs Grid -->
+                    <div class="p-4 glass-card rounded-xl space-y-3">
+                        <span class="text-xs font-mono text-indigo-400 font-bold uppercase">Power Verbs para Seniors (Sustituye "I made" / "I did")</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs">
+                            <span class="px-2 py-1 rounded bg-slate-900 text-slate-200 border border-slate-800">I architected</span>
+                            <span class="px-2 py-1 rounded bg-slate-900 text-slate-200 border border-slate-800">I spearheaded</span>
+                            <span class="px-2 py-1 rounded bg-slate-900 text-slate-200 border border-slate-800">I mitigated</span>
+                            <span class="px-2 py-1 rounded bg-slate-900 text-slate-200 border border-slate-800">I decoupled</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2.3 & 2.4 System Design & Negotiation -->
+                <div class="space-y-4 pt-4 border-t border-slate-800/60">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="text-indigo-400 font-mono">2.3</span> System Design: Thinking Out Loud
+                    </h3>
+                    <blockquote class="glass-card p-4 rounded-xl border-l-4 border-l-indigo-400 text-xs space-y-2">
+                        <p class="font-mono text-indigo-300 font-bold">Frases clave para System Design:</p>
+                        <p class="text-slate-200">"Let's <strong>break down</strong> the requirements first."</p>
+                        <p class="text-slate-200">"If we go with a relational database, we <strong>might face</strong> scalability issues down the line."</p>
+                        <p class="text-slate-200">"Using a cache would speed up read operations, <strong>at the cost of</strong> eventual consistency."</p>
+                    </blockquote>
+                </div>
+            </section>
+
+            <!-- CHAPTER 3 -->
+            <section id="ch3" class="chapter-page space-y-8 pt-8">
+                <div class="border-b border-slate-800 pb-5">
+                    <div class="flex items-center gap-3 text-cyan-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
+                        <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20">Chapter 03</span>
+                        <span>Synchronous Communication</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        Comunicación Síncrona (Reuniones, Dailies & Debates)
+                    </h2>
+                </div>
+
+                <!-- Dailies Templates -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="text-cyan-400 font-mono">3.1</span> Scrum Rituals & Daily Stand-up C1
+                    </h3>
+
+                    <div class="space-y-2 text-xs font-mono">
+                        <div class="p-3 glass-card rounded-lg flex items-center justify-between border border-slate-800">
+                            <span>"Yesterday, I <strong>managed to resolve</strong> the bottleneck in auth."</span>
+                            <button onclick="speakText(this)" data-phrase="Yesterday, I managed to resolve the bottleneck in auth." class="text-slate-400 hover:text-cyan-400"><i class="fa-solid fa-volume-high"></i></button>
+                        </div>
+                        <div class="p-3 glass-card rounded-lg flex items-center justify-between border border-slate-800">
+                            <span>"I am <strong>currently blocked on</strong> the DB access. Could someone <strong>point me in the right direction</strong>?"</span>
+                            <button onclick="speakText(this)" data-phrase="I am currently blocked on the DB access. Could someone point me in the right direction?" class="text-slate-400 hover:text-cyan-400"><i class="fa-solid fa-volume-high"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interrupting diplomatically -->
+                <div class="space-y-4 pt-4 border-t border-slate-800/60">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="text-cyan-400 font-mono">3.2</span> Interrumpir y Retomar la Palabra en llamadas
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="glass-card p-4 rounded-xl space-y-1">
+                            <span class="text-cyan-400 font-bold">Interrupción Diplomática:</span>
+                            <p class="text-slate-300">"Sorry to <strong>jump in</strong>, but I think we are missing a critical point here."</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl space-y-1">
+                            <span class="text-cyan-400 font-bold">Retomar la Palabra:</span>
+                            <p class="text-slate-300">"As I <strong>was saying</strong> before we got cut off..."</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAPTER 4 -->
+            <section id="ch4" class="chapter-page space-y-8 pt-8">
+                <div class="border-b border-slate-800 pb-5">
+                    <div class="flex items-center gap-3 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20">Chapter 04</span>
+                        <span>Async Communication</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        Comunicación Asíncrona (Mails & Slack)
+                    </h2>
+                </div>
+
+                <div class="glass-card p-5 rounded-xl border-l-4 border-l-emerald-500 space-y-2">
+                    <span class="text-emerald-400 font-bold text-xs font-mono uppercase">IMPORTANT // La Regla BLUF (Bottom Line Up Front)</span>
+                    <p class="text-xs text-slate-300">
+                        Coloca la conclusión o pedido en la primera línea. Los detalles técnicos van en el cuerpo secundario.
+                    </p>
+                </div>
+
+                <!-- Async Email Template -->
+                <div class="glass-card p-5 rounded-xl space-y-3 font-mono text-xs border border-slate-800">
+                    <span class="text-emerald-400 font-bold uppercase">Template: Retraso de Feature por Integración</span>
+                    <div class="bg-slate-950 p-4 rounded-lg space-y-2 text-slate-300 border border-slate-800">
+                        <p class="text-slate-400">Subject: Update on [Feature] - Delayed Release</p>
+                        <p>Hi [Name],</p>
+                        <p>I am writing to give you an update on [Feature]. We have encountered an unexpected issue with the payment gateway API.</p>
+                        <p>We estimate that resolving this will push the release back by two days. I will keep you posted as soon as we have a fix.</p>
+                        <p>Best,<br>[Your Name]</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAPTER 5 -->
+            <section id="ch5" class="chapter-page space-y-8 pt-8">
+                <div class="border-b border-slate-800 pb-5">
+                    <div class="flex items-center gap-3 text-purple-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
+                        <span class="px-2.5 py-1 rounded-md bg-purple-500/10 border border-purple-500/20">Chapter 05</span>
+                        <span>Code Reviews & Feedback</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        Code Reviews & Feedback Técnico
+                    </h2>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="text-base font-bold text-white">El Concepto de "Hedging" en Pull Requests</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+                        <div class="p-4 glass-card rounded-xl border border-red-500/20 bg-red-500/5">
+                            <span class="text-red-400 font-bold">B2 (Muy Directo)</span>
+                            <p class="mt-1 text-slate-300">"Use a Hash Map here."</p>
+                        </div>
+                        <div class="p-4 glass-card rounded-xl border border-purple-500/20 bg-purple-500/5">
+                            <span class="text-purple-400 font-bold">C1 Senior (Hedging)</span>
+                            <p class="mt-1 text-slate-300">"Have you considered using a Hash Map here for better lookup performance?"</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CHAPTER 6 -->
+            <section id="ch6" class="chapter-page space-y-8 pt-8">
+                <div class="border-b border-slate-800 pb-5">
+                    <div class="flex items-center gap-3 text-amber-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
+                        <span class="px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/20">Chapter 06</span>
+                        <span>Vocabulary & Phrasal Verbs</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        Vocabulario Core y Phrasal Verbs para Backend
+                    </h2>
+                </div>
+
+                <!-- Phrasal Verbs Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 bg-slate-900/80 text-amber-400 font-mono">
+                                <th class="p-3">Phrasal Verb</th>
+                                <th class="p-3">Significado (Contexto Backend)</th>
+                                <th class="p-3">Ejemplo en Producción</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/60 font-mono">
+                            <tr>
+                                <td class="p-3 text-amber-300 font-bold">Look into</td>
+                                <td class="p-3 text-slate-300">Investigar bug / metrica</td>
+                                <td class="p-3 text-slate-400">"I will <strong>look into</strong> the memory spike."</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 text-amber-300 font-bold">Roll back</td>
+                                <td class="p-3 text-slate-300">Revertir deploy / commit</td>
+                                <td class="p-3 text-slate-400">"We had to <strong>roll back</strong> to v1.2."</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 text-amber-300 font-bold">Scale out/in</td>
+                                <td class="p-3 text-slate-300">Escalar horizontalmente</td>
+                                <td class="p-3 text-slate-400">"We should <strong>scale out</strong> the cluster by adding 3 pods."</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Phonetic Warnings -->
+                <div class="p-5 glass-card rounded-xl space-y-3">
+                    <span class="text-xs font-mono text-amber-400 font-bold uppercase">Pronunciación Crítica en Tech</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 flex justify-between items-center">
+                            <div>
+                                <span class="font-bold text-white">Cache</span>
+                                <span class="text-amber-400 font-mono ml-2">/kæʃ/ ("cash")</span>
+                            </div>
+                            <span class="text-[10px] text-red-400">Nunca "caché"</span>
+                        </div>
+                        <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 flex justify-between items-center">
+                            <div>
+                                <span class="font-bold text-white">Throughput</span>
+                                <span class="text-amber-400 font-mono ml-2">Rendimiento / TPS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ch7" class="chapter-page space-y-8 pt-8">
+                <div class="border-b border-slate-800 pb-5">
+                    <div class="flex items-center gap-3 text-rose-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
+                        <span class="px-2.5 py-1 rounded-md bg-rose-500/10 border border-rose-500/20">Chapter 07</span>
+                        <span>Architectural Documentation</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        Writing Architectural Decision Records (ADRs) & RFCs
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2">
+                        El nivel C1 exige redactar documentos de decisión técnica con precisión formal, articulando trade-offs y consecuencias organizacionales.
+                    </p>
+                </div>
+
+                <!-- ADR Anatomy & Phrasing -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="text-rose-400 font-mono">7.1</span> Estructura y Fraseología C1 para ADRs
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
+                        <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+                            <span class="text-rose-400 font-bold uppercase text-[10px]">Context & Drivers</span>
+                            <p class="text-slate-300 font-sans text-xs">"In order to accommodate a 5x increase in peak traffic, we must decouple our order pipeline..."</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+                            <span class="text-rose-400 font-bold uppercase text-[10px]">Decision Outcome</span>
+                            <p class="text-slate-300 font-sans text-xs">"We will adopt Event-Driven Architecture utilizing Apache Kafka as our central event broker..."</p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+                            <span class="text-rose-400 font-bold uppercase text-[10px]">Consequences & Mitigation</span>
+                            <p class="text-slate-300 font-sans text-xs">"This will introduce operational overhead, which we will mitigate by leveraging managed MSK..."</p>
+                        </div>
+                    </div>
+
+                    <!-- ADR Full Template Code Block -->
+                    <div class="glass-card p-5 rounded-2xl border border-slate-800 space-y-3 font-mono text-xs">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-rose-400 font-bold uppercase">ADR Template: C1 English Standard</span>
+                            <button onclick="copyToClipboard('adrTemplateCode')" class="text-slate-400 hover:text-white"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <pre id="adrTemplateCode" class="text-slate-300 bg-slate-950 p-4 rounded-xl overflow-x-auto border border-slate-900 leading-relaxed">
+# ADR 004: Migration to Distributed Caching Layer
+
+## Status
+Accepted / Proposed / Superseded
+
+## Context & Problem Statement
+Our current PostgreSQL instance **has been experiencing intermittent CPU spikes** due to repetitive read queries on the session validation table.
+
+## Decision Drivers
+* Need to maintain sub-50ms API p99 response times.
+* Reduce database thread exhaustion during high concurrency.
+
+## Considered Options
+1. Scaling up PostgreSQL hardware vertically.
+2. Implementing an in-memory Redis cluster.
+
+## Decision Outcome
+Chosen Option: **Option 2 (Redis Cluster)**. 
+While vertical scaling **would provide** immediate headroom, it **would not address** the fundamental underlying bottleneck.
+
+## Positive & Negative Consequences
+* **Positive:** Decreases read pressure on PostgreSQL by ~65%.
+* **Negative:** Introduces eventual consistency window; requires invalidation strategies.
+                        </pre>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ch8" class="chapter-page space-y-8 pt-8">
+                <div class="border-b border-slate-800 pb-5">
+                    <div class="flex items-center gap-3 text-teal-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
+                        <span class="px-2.5 py-1 rounded-md bg-teal-500/10 border border-teal-500/20">Chapter 08</span>
+                        <span>Incident Management</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        Live Incident Debugging & War Room Communication
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2">
+                        Maneja comunicaciones críticas durante emergencias de producción en vivo (Sev-1 / Sev-2), manteniendo calma, autoridad y updates estructurados a ejecutivos.
+                    </p>
+                </div>
+
+                <!-- War Room Communication Cards -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span class="text-teal-400 font-mono">8.1</span> War Room Phrasing & Severity Triage
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass-card p-5 rounded-xl border-l-4 border-l-red-500 bg-red-500/5 space-y-2">
+                            <span class="text-red-400 font-bold font-mono text-xs uppercase">1. Declaring Severity & Impact</span>
+                            <p class="text-xs text-slate-200 font-mono">"We are declaring a **Sev-1 incident** due to payment failure cascade."</p>
+                            <p class="text-[11px] text-slate-400">"The incident commander **is currently coordinating** the investigation on channel #war-room."</p>
+                        </div>
+
+                        <div class="glass-card p-5 rounded-xl border-l-4 border-l-amber-500 bg-amber-500/5 space-y-2">
+                            <span class="text-amber-400 font-bold font-mono text-xs uppercase">2. Status Updates to Stakeholders</span>
+                            <p class="text-xs text-slate-200 font-mono">"We **have isolated** the issue to the auth microservice. ETA for rollback is 15 minutes."</p>
+                            <p class="text-[11px] text-slate-400">"Next status update **will be provided in** 20 minutes."</p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto pt-2">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-800 bg-slate-900/80 text-teal-400 font-mono">
+                                    <th class="p-3">Incident Stage</th>
+                                    <th class="p-3">C1 Executive Phrasing</th>
+                                    <th class="p-3 text-right">Audio</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800/60 font-mono">
+                                <tr>
+                                    <td class="p-3 text-slate-300 font-bold">Hypothesis Testing</td>
+                                    <td class="p-3 text-slate-200">"We **have ruled out** network latency; we are now **looking into** thread pool exhaustion."</td>
+                                    <td class="p-3 text-right">
+                                        <button onclick="speakText(this)" data-phrase="We have ruled out network latency; we are now looking into thread pool exhaustion." class="text-slate-400 hover:text-teal-400"><i class="fa-solid fa-volume-high"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 text-slate-300 font-bold">Resolution & Recovery</td>
+                                    <td class="p-3 text-slate-200">"Traffic **has stabilized** following the rollback. We are **monitoring system health** before closing the incident."</td>
+                                    <td class="p-3 text-right">
+                                        <button onclick="speakText(this)" data-phrase="Traffic has stabilized following the rollback. We are monitoring system health before closing the incident." class="text-slate-400 hover:text-teal-400"><i class="fa-solid fa-volume-high"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebar = document.getElementById('sidebar');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        // Dark / Light Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            document.body.classList.toggle('light');
+            const icon = themeToggle.querySelector('i');
+            if (document.documentElement.classList.contains('dark')) {
+                icon.className = 'fa-solid fa-moon text-sm';
+            } else {
+                icon.className = 'fa-solid fa-sun text-sm text-amber-500';
+            }
+        });
+
+        // Reading progress bar logic
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const bar = document.getElementById('readingProgress');
+            if(bar) bar.style.width = scrolled + '%';
+        });
+
+        // Text-to-Speech audio reader using browser SpeechSynthesis
+        function speakText(btn) {
+            const phrase = typeof btn === 'string' ? btn : btn.getAttribute('data-phrase');
+            if ('speechSynthesis' in window && phrase) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(phrase);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Copy Helper
+        function copyToClipboard(elementId) {
+            const el = document.getElementById(elementId);
+            if (el) {
+                const text = el.innerText || el.textContent;
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast("Copied to clipboard!");
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-5 right-5 z-50 px-4 py-2 bg-indigo-600 text-white font-mono text-xs rounded-xl shadow-xl transition-all animate-bounce';
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2500);
+        }
+
+        // Live Search Filter
+        const searchInput = document.getElementById('searchInput');
+        if(searchInput) {
+            searchInput.addEventListener('keyup', (e) => {
+                const query = e.target.value.toLowerCase();
+                const textBlocks = document.querySelectorAll('p, td, blockquote');
+                
+                textBlocks.forEach(block => {
+                    if (query.length > 2 && block.textContent.toLowerCase().includes(query)) {
+                        block.classList.add('ring-2', 'ring-brand-500', 'rounded');
+                    } else {
+                        block.classList.remove('ring-2', 'ring-brand-500', 'rounded');
+                    }
+                });
+            });
+        }
+
+        const templates = {
+            standard: {
+                present: "I'm a Senior Backend Engineer with a strong background in distributed systems. For the past 5 years, I have been specializing in designing scalable microservices, mostly using Go and AWS.",
+                past: "Before this, I spearheaded the migration from a monolithic architecture to microservices, achieving a 40% reduction in database query latency.",
+                future: "I am currently looking to leverage my cloud infrastructure experience to build high-performance systems at scale."
+            },
+            architect: {
+                present: "I serve as a Lead Backend Architect orchestrating event-driven cloud systems handling over 100M daily API requests.",
+                past: "Over the last sprint cycle, I spearheaded our zero-downtime database migration strategy and reduced infrastructure overhead by $15k monthly.",
+                future: "My objective is to lead engineering teams in driving resilient distributed architectures with 99.99% SLA requirements."
+            },
+            sre: {
+                present: "I'm a Senior Reliability & Systems Engineer focused on Kubernetes orchestration, observability, and high-concurrency Go backends.",
+                past: "I mitigated critical Sev-1 outage risks by implementing automated Redis cluster failover and distributed tracing via OpenTelemetry.",
+                future: "I'm seeking complex cloud environments where I can drive blameless incident management and ultra-low latency backend services."
+            }
+        };
+
+        const fieldPresent = document.getElementById('fieldPresent');
+        const fieldPast = document.getElementById('fieldPast');
+        const fieldFuture = document.getElementById('fieldFuture');
+        const outputPitch = document.getElementById('generatedPitchOutput');
+        const pitchWordCount = document.getElementById('pitchWordCount');
+        const pitchDuration = document.getElementById('pitchDuration');
+        const templateSelect = document.getElementById('pitchTemplateSelect');
+
+        function updatePitchOutput() {
+            if (!fieldPresent || !fieldPast || !fieldFuture) return;
+            const textPresent = fieldPresent.value.trim();
+            const textPast = fieldPast.value.trim();
+            const textFuture = fieldFuture.value.trim();
+
+            const fullPitch = [textPresent, textPast, textFuture].filter(Boolean).join(" ");
+            
+            if (outputPitch) {
+                outputPitch.innerText = fullPitch || "Select a template or start typing your profile above...";
+            }
+
+            const words = fullPitch ? fullPitch.split(/\s+/).length : 0;
+            if (pitchWordCount) pitchWordCount.innerText = `${words} words`;
+            const durationSec = Math.round(words / 2.5); // avg 150 words per min
+            if (pitchDuration) pitchDuration.innerText = `~${durationSec}s read`;
+        }
+
+        [fieldPresent, fieldPast, fieldFuture].forEach(el => {
+            if (el) el.addEventListener('input', updatePitchOutput);
+        });
+
+        if (templateSelect) {
+            templateSelect.addEventListener('change', (e) => {
+                const key = e.target.value;
+                if (templates[key]) {
+                    fieldPresent.value = templates[key].present;
+                    fieldPast.value = templates[key].past;
+                    fieldFuture.value = templates[key].future;
+                    updatePitchOutput();
+                }
+            });
+        }
+
+        // Initialize default fields
+        if (fieldPresent && !fieldPresent.value) {
+            fieldPresent.value = templates.standard.present;
+            fieldPast.value = templates.standard.past;
+            fieldFuture.value = templates.standard.future;
+            updatePitchOutput();
+        }
+
+        // Dynamic Custom Block addition
+        const addCustomBlockBtn = document.getElementById('addCustomBlockBtn');
+        const pitchFieldsContainer = document.getElementById('pitchFieldsContainer');
+        let customBlockCount = 0;
+
+        if (addCustomBlockBtn && pitchFieldsContainer) {
+            addCustomBlockBtn.addEventListener('click', () => {
+                customBlockCount++;
+                const wrapper = document.createElement('div');
+                wrapper.className = "space-y-1 animate-fade-in";
+                wrapper.innerHTML = `
+                    <label class="font-mono text-slate-400 flex items-center justify-between">
+                        <span>Custom Section 0${customBlockCount + 3}</span>
+                        <button onclick="this.parentElement.parentElement.remove(); updatePitchOutput();" class="text-[10px] text-red-400 hover:underline">Remove</button>
+                    </label>
+                    <textarea rows="2" class="custom-block-input w-full bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-slate-200 focus:outline-none focus:border-indigo-500 font-mono transition-colors" placeholder="Add custom highlight or leadership metric..."></textarea>
+                `;
+                pitchFieldsContainer.appendChild(wrapper);
+                const input = wrapper.querySelector('textarea');
+                input.addEventListener('input', updatePitchOutput);
+            });
+        }
+
+        // Audio Speak Pitch
+        const speakPitchBtn = document.getElementById('speakPitchBtn');
+        if (speakPitchBtn) {
+            speakPitchBtn.addEventListener('click', () => {
+                const text = outputPitch ? outputPitch.innerText : '';
+                if (text) speakText(text);
+            });
+        }
+
+        // Practice Timer
+        const toggleTimerBtn = document.getElementById('toggleTimerBtn');
+        const timerDisplay = document.getElementById('timerDisplay');
+        let timerInterval = null;
+        let timeLeft = 60;
+
+        if (toggleTimerBtn && timerDisplay) {
+            toggleTimerBtn.addEventListener('click', () => {
+                if (timerInterval) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    timeLeft = 60;
+                    timerDisplay.innerText = "60s";
+                    toggleTimerBtn.classList.remove('bg-amber-600');
+                } else {
+                    timeLeft = 60;
+                    toggleTimerBtn.classList.add('bg-amber-600');
+                    timerInterval = setInterval(() => {
+                        timeLeft--;
+                        timerDisplay.innerText = `${timeLeft}s`;
+                        if (timeLeft <= 0) {
+                            clearInterval(timerInterval);
+                            timerInterval = null;
+                            showToast("Time's up! Great pitch practice.");
+                            toggleTimerBtn.classList.remove('bg-amber-600');
+                        }
+                    }, 1000);
+                }
+            });
+        }
+
+        // Copy pitch button
+        const copyPitchBtn = document.getElementById('copyPitchBtn');
+        if (copyPitchBtn) {
+            copyPitchBtn.addEventListener('click', () => {
+                copyToClipboard('generatedPitchOutput');
+            });
+        }
+
+        // Reset Pitch Button
+        const resetPitchBtn = document.getElementById('resetPitchBtn');
+        if (resetPitchBtn) {
+            resetPitchBtn.addEventListener('click', () => {
+                fieldPresent.value = templates.standard.present;
+                fieldPast.value = templates.standard.past;
+                fieldFuture.value = templates.standard.future;
+                if (templateSelect) templateSelect.value = "standard";
+                updatePitchOutput();
+            });
+        }
+
+        async function evaluatePitchWithAI() {
+            const pitchText = outputPitch ? outputPitch.innerText : '';
+            if (!pitchText || pitchText.trim().length < 25) {
+                showToast("Please draft a pitch with at least 25 words first.");
+                return;
+            }
+
+            const aiFeedbackResults = document.getElementById('aiFeedbackResults');
+            const aiLoadingState = document.getElementById('aiLoadingState');
+            
+            aiLoadingState.classList.remove('hidden');
+            aiFeedbackResults.classList.add('hidden');
+
+            const systemPrompt = `You are a world-class C1 English Communication Coach and Principal Software Architect. Analyze the student's Senior Backend Engineer Elevator Pitch. Return ONLY a valid raw JSON object strictly adhering to this schema:
+            {
+                "score": number,
+                "level": "B2" | "C1" | "C2",
+                "powerVerbs": ["string"],
+                "recommendations": "string",
+                "polishedPitch": "string"
+            }`;
+
+            const userQuery = `Analyze this Senior Backend Pitch for C1 Executive quality:\n\n"${pitchText}"`;
+            
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json"
+                }
+            };
+
+            let attempts = 0;
+            let response = null;
+
+            while (attempts < 3) {
+                try {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) break;
+                } catch (e) {
+                    attempts++;
+                    await new Promise(res => setTimeout(res, Math.pow(2, attempts) * 1000));
+                }
+            }
+
+            aiLoadingState.classList.add('hidden');
+
+            if (response && response.ok) {
+                try {
+                    const result = await response.json();
+                    const textPart = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    const parsed = JSON.parse(textPart);
+
+                    // Render Results
+                    document.getElementById('aiScoreBadge').innerText = `${parsed.score || 90}/100`;
+                    document.getElementById('aiLevelBadge').innerText = parsed.level || 'C1 Senior';
+                    document.getElementById('aiRecommendationsText').innerText = parsed.recommendations || "Excellent use of STAR format and metrics.";
+                    document.getElementById('aiPolishedVersion').innerText = parsed.polishedPitch || pitchText;
+
+                    const powerVerbsContainer = document.getElementById('aiPowerVerbsList');
+                    powerVerbsContainer.innerHTML = '';
+                    (parsed.powerVerbs || ['spearheaded', 'architected']).forEach(verb => {
+                        const chip = document.createElement('span');
+                        chip.className = 'px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono text-[10px] border border-indigo-500/30';
+                        chip.innerText = verb;
+                        powerVerbsContainer.appendChild(chip);
+                    });
+
+                    aiFeedbackResults.classList.remove('hidden');
+                } catch (err) {
+                    showToast("Failed to parse AI evaluation response.");
+                }
+            } else {
+                showToast("Unable to connect to AI Validator right now. Check connection.");
+            }
+        }
+    </script>
+</body>
+</html>
+```
+
+***
+
+### Summary of Enhancements:
+1. **Interactive Elevator Pitch Creator & Workshop**:
+   - **Preset Templates**: Standard Senior, Principal Architect, and SRE/Performance Specialist.
+   - **Dynamic Custom Blocks**: Ability to add/remove custom pitch sections dynamically.
+   - **Readability Tools**: Automatic word counter and estimated speech duration calculator (~150 wpm).
+   - **Practice Mode**: Audio speech synthesis listener and interactive 60-second timer for live delivery practice.
+2. **Integrated Gemini AI Evaluation Engine**:
+   - Connects directly to `gemini-3-flash-preview` using structured JSON output.
+   - Evaluates score out of 100, detects power verbs, provides targeted C1 recommendations, and generates an optimized C1 Senior rewrite.
+3. **Future Roadmap Content Unlocked**:
+   - **Chapter 07 (Writing ADRs & Architecture RFCs)**: Includes context drivers, decision outcomes, consequences, and a full markdown-formatted ADR template code block.
+   - **Chapter 08 (Live Incident Debugging & War Room Communication)**: Sev-1 triage, executive status updates, and interactive audio pronunciation phrases.
